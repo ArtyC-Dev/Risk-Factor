@@ -17,7 +17,8 @@ public class GameManager : MonoBehaviour
         TO DO
 
         BASE
-Doors
+
+Noise
 Cameras*
 Vent*
 Mask*
