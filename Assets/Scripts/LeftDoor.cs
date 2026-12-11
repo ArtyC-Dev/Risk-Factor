@@ -8,7 +8,10 @@ public class LeftDoor : MonoBehaviour
     [SerializeField] private Sprite OpenDoor;
     void Start()
     {
-        SpriteRenderer = this.gameObject.GetComponent<SpriteRenderer>();
+        if (SpriteRenderer == null)
+        {
+            SpriteRenderer = this.gameObject.GetComponent<SpriteRenderer>();
+        }
         LeftDoorOpen = false;
     }
 
