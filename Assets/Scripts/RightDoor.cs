@@ -3,6 +3,9 @@ using UnityEngine;
 public class RightDoor : MonoBehaviour
 {
     public bool RightDoorOpen;
+    [SerializeField] private NoiseHandler NoiseHandler;
+    [SerializeField] private float NoiseDoorOpen;
+    [SerializeField] private float NoiseDoorClose;
     [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private Sprite ClosedDoor;
     [SerializeField] private Sprite OpenDoor;
@@ -23,11 +26,13 @@ public class RightDoor : MonoBehaviour
         {
             if (SpriteRenderer.sprite == ClosedDoor)
             {
+                NoiseHandler.Noise += NoiseDoorOpen;
                 SpriteRenderer.sprite = OpenDoor;
                 RightDoorOpen = true;
             }
             else
             {
+                NoiseHandler.Noise += NoiseDoorClose;
                 SpriteRenderer.sprite = ClosedDoor;
                 RightDoorOpen = false;
             }

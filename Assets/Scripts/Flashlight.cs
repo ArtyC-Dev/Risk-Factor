@@ -3,12 +3,16 @@ using UnityEngine.Rendering;
 
 public class Flashlight : MonoBehaviour
 {
+    public bool FlashlightOn;
     private Vector3 MousePosition;
     [SerializeField] private GameObject FlashlightItself;
+    [SerializeField] private NoiseHandler NoiseHandler;
+    [SerializeField] private float NoiseFlashlightOn;
+    [SerializeField] private float NoiseFlashlightOff;
     [SerializeField] private SpriteRenderer SpriteRenderer;
     void Start()
     {
-
+        FlashlightOn = false;
     }
 
     void Update()
@@ -17,11 +21,15 @@ public class Flashlight : MonoBehaviour
         {
             if (SpriteRenderer.color == new Color(1f, 1f, 0f, 0f))
             {
+                NoiseHandler.Noise += NoiseFlashlightOn;
                 SpriteRenderer.color = new Color(1f, 1f, 0f, 0.4f);
+                FlashlightOn = true;
             }
             else
             {
+                NoiseHandler.Noise += NoiseFlashlightOff;
                 SpriteRenderer.color = new Color(1f, 1f, 0f, 0f);
+                FlashlightOn = false;
             }
         }
         MousePosition = Input.mousePosition;

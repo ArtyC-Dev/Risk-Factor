@@ -14,31 +14,25 @@ public class GameManager : MonoBehaviour
 }
 
 /*
-        TO DO
+        TO DO LIST
 
         BASE
 
-Noise meter
-Middle window (mostly graphics)
-
-Cameras?
-Vent?
-Mask?
-
-        GAMEPLAY
-
-Animatronics
+DONE!
 
         NECESSARY
 
+Animatronics
 Custom night menu
-    No time for fixed nights or introductions sadly
+Art
+    Noise meter (VERY IMPORTANT)
+    Middle window (mostly graphic)
+SFX
 
-        EXTRAS
+        OPTIONAL
 
 Main menu
-Art
-SFX
 Pause menu
-Music?
+Music
+Fixed nights (I don't think so buddy)
 */
