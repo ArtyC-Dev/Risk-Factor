@@ -18,20 +18,28 @@ public class GameManager : MonoBehaviour
 
         BASE
 
-Noise
-Cameras*
-Vent*
-Mask*
-Flashlight*
+Noise meter
+Middle window
+Flashlight
+
+Cameras?
+Vent?
+Mask?
 
         GAMEPLAY
 
 Animatronics
 
+        NECESSARY
+
+Custom night menu
+    No time for fixed nights or introductions sadly
+
         EXTRAS
 
-Menus
+Main menu
 Art
 SFX
-Music
+Pause menu
+Music?
 */

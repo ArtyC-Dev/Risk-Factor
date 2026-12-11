@@ -371,6 +371,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1127641780}
   - component: {fileID: 1127641779}
+  - component: {fileID: 1127641781}
   m_Layer: 0
   m_Name: RightDoor
   m_TagString: Untagged
@@ -453,6 +454,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1127641781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1127641778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c5aa89059fc074fb24a9d513220bd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RightDoor
+  RightDoorOpen: 0
+  SpriteRenderer: {fileID: 1127641779}
+  ClosedDoor: {fileID: 21300000, guid: be910e6effb341e4e919ff2287b43486, type: 3}
+  OpenDoor: {fileID: 21300000, guid: 308012b99571175419c485fac6b56f61, type: 3}
 --- !u!1 &1260670452
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,6 +480,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1260670454}
   - component: {fileID: 1260670453}
+  - component: {fileID: 1260670455}
   m_Layer: 0
   m_Name: LeftDoor
   m_TagString: Untagged
@@ -545,6 +563,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1260670455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1260670452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e704be95fcc2b6f4f861302ce3c358a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeftDoor
+  LeftDoorOpen: 0
+  SpriteRenderer: {fileID: 1260670453}
+  ClosedDoor: {fileID: 21300000, guid: be910e6effb341e4e919ff2287b43486, type: 3}
+  OpenDoor: {fileID: 21300000, guid: 308012b99571175419c485fac6b56f61, type: 3}
 --- !u!1 &1451182109
 GameObject:
   m_ObjectHideFlags: 0
@@ -590,12 +624,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a283a26befed814c834af0ae2ff06e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorBehaviour
-  LeftDoor: {fileID: 1260670452}
-  RightDoor: {fileID: 1127641778}
-  LeftDoorSpriteRenderer: {fileID: 1260670453}
-  RightDoorSpriteRenderer: {fileID: 1127641779}
-  ClosedDoor: {fileID: 21300000, guid: be910e6effb341e4e919ff2287b43486, type: 3}
-  OpenDoor: {fileID: 21300000, guid: 308012b99571175419c485fac6b56f61, type: 3}
 --- !u!114 &1451182112
 MonoBehaviour:
   m_ObjectHideFlags: 0
