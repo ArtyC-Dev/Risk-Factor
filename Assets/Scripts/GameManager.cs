@@ -19,8 +19,7 @@ public class GameManager : MonoBehaviour
         BASE
 
 Noise meter
-Middle window
-Flashlight
+Middle window (mostly graphics)
 
 Cameras?
 Vent?
