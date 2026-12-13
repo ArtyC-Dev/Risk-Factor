@@ -5,6 +5,7 @@ public class RightDoor : MonoBehaviour
     // Customization
     [SerializeField] private float NoiseDoorOpen;
     [SerializeField] private float NoiseDoorClose;
+    [SerializeField] public float RiskPenalty;
 
     // Actual code
 
@@ -13,6 +14,7 @@ public class RightDoor : MonoBehaviour
     [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private Sprite ClosedDoor;
     [SerializeField] private Sprite OpenDoor;
+    [SerializeField] private RiskFactor RiskFactor;
     void Start()
     {
         if (SpriteRenderer == null)
@@ -24,8 +26,6 @@ public class RightDoor : MonoBehaviour
 
     void Update()
     {
-
-
         if (Input.GetKeyDown(KeyCode.D))
         {
             if (SpriteRenderer.sprite == ClosedDoor)
@@ -40,6 +40,10 @@ public class RightDoor : MonoBehaviour
                 SpriteRenderer.sprite = ClosedDoor;
                 RightDoorOpen = false;
             }
+        }
+        if (RightDoorOpen == false)
+        {
+            RiskFactor.Risk -= RiskPenalty * Time.deltaTime;
         }
     }
 }

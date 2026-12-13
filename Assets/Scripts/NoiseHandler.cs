@@ -9,6 +9,7 @@ public class NoiseHandler : MonoBehaviour
 
     public float Noise;
     [SerializeField] private float Timer;
+    [SerializeField] private RiskFactor RiskFactor;
     void Start()
     {
         Noise = 0;

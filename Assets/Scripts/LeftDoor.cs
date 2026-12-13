@@ -5,6 +5,7 @@ public class LeftDoor : MonoBehaviour
     // Customization
     [SerializeField] private float NoiseDoorOpen;
     [SerializeField] private float NoiseDoorClose;
+    [SerializeField] public float RiskPenalty;
 
     // Actual code
 
@@ -13,6 +14,7 @@ public class LeftDoor : MonoBehaviour
     [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private Sprite ClosedDoor;
     [SerializeField] private Sprite OpenDoor;
+    [SerializeField] private RiskFactor RiskFactor;
     void Start()
     {
         if (SpriteRenderer == null)
@@ -38,6 +40,10 @@ public class LeftDoor : MonoBehaviour
                 SpriteRenderer.sprite = ClosedDoor;
                 LeftDoorOpen = false;
             }
+        }
+        if (LeftDoorOpen == false)
+        {
+            RiskFactor.Risk -= RiskPenalty * Time.deltaTime;
         }
     }
 }

@@ -87,7 +87,7 @@ public class DoorLad : MonoBehaviour
                 }
                 else // Knock
                 {
-                    AttackTimer = AttackTimeInterval;
+                    AttackTimer = AttackTimeInterval + Random.Range(-1, 2);
                     ResetDeathTimer = true;
                     ChoseDoor = false;
                     SpriteRenderer.color = new Color(1, 0.5f, 0.5f, 0f);
@@ -118,7 +118,7 @@ public class DoorLad : MonoBehaviour
                 }
                 else // Knock
                 {
-                    AttackTimer = AttackTimeInterval;
+                    AttackTimer = AttackTimeInterval + Random.Range(-1, 2);
                     ResetDeathTimer = true;
                     ChoseDoor = false;
                     SpriteRenderer.color = new Color(1, 0.5f, 0.5f, 0f);

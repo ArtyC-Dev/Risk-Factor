@@ -6,6 +6,7 @@ public class Flashlight : MonoBehaviour
     // Customization
     [SerializeField] private float NoiseFlashlightOn;
     [SerializeField] private float NoiseFlashlightOff;
+    [SerializeField] public float RiskPenalty;
 
     // Actual code
 
@@ -14,6 +15,7 @@ public class Flashlight : MonoBehaviour
     [SerializeField] private GameObject FlashlightItself;
     [SerializeField] private NoiseHandler NoiseHandler;
     [SerializeField] private SpriteRenderer SpriteRenderer;
+    [SerializeField] private RiskFactor RiskFactor;
     void Start()
     {
         FlashlightOn = false;
@@ -38,5 +40,9 @@ public class Flashlight : MonoBehaviour
         }
         MousePosition = Input.mousePosition;
         FlashlightItself.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(MousePosition.x, MousePosition.y, 10f));
+        if (FlashlightOn == false)
+        {
+            RiskFactor.Risk -= RiskPenalty * Time.deltaTime;
+        }
     }
 }
