@@ -689,7 +689,7 @@ GameObject:
   - component: {fileID: 1451182111}
   - component: {fileID: 1451182112}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: RiskFactor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -734,6 +734,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e40d799b9b2aa2840a8f5cde356a82bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  Risk: 0
+  Overtime: 0
 --- !u!1 &1609680147
 GameObject:
   m_ObjectHideFlags: 0
