@@ -4,17 +4,21 @@ using Unity.Properties;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class WindowLad: MonoBehaviour
+public class WindowLad : MonoBehaviour
 {
     // Customization
     public int AttackTimeInterval;
     [SerializeField] private int DeathTimerInterval;
     public int RiskMultiplier;
 
+    //// 0-20 Difficulty
+
+    //[SerializeField] private GameObject LevelKeeperGameObject;
+    //[SerializeField] private LevelKeeper LevelKeeper;
+
     // Actual code
 
     [SerializeField] private SceneChanger SceneChanger;
-    [SerializeField] private GameObject SceneChangerGO;
     [SerializeField] private float DeathTimer;
     private bool ResetDeathTimer;
     private bool Flashed;
@@ -25,10 +29,16 @@ public class WindowLad: MonoBehaviour
     [SerializeField] private SpriteRenderer SpriteRenderer;
     void Start()
     {
+        //if (LevelKeeper == null)
+        //{
+        //    LevelKeeperGameObject = GameObject.Find("LevelKeeper");
+        //    LevelKeeper = LevelKeeperGameObject.GetComponent<LevelKeeper>();
+        //}
+        //AttackTimeInterval = 14 - LevelKeeper.WindowLad / 2;
+        //DeathTimerInterval = 11 - LevelKeeper.WindowLad / 2;
         if (SceneChanger == null)
         {
-            SceneChangerGO = GameObject.Find("SceneChanger");
-            SceneChanger = SceneChangerGO.GetComponent<SceneChanger>();
+            SceneChanger = GameObject.Find("SceneChanger").GetComponent<SceneChanger>();
         }
         if (SpriteRenderer == null)
         {
@@ -41,42 +51,45 @@ public class WindowLad: MonoBehaviour
 
     void Update()
     {
-        if (AttackTimer > 0)
-        {
-            AttackTimer -= Time.deltaTime;
-        }
-        else
-        {
-            if (ResetDeathTimer == true)
+        //if (LevelKeeper.WindowLad != 0)
+        //{
+            if (AttackTimer > 0)
             {
-                DeathTimer = DeathTimerInterval;
-                ResetDeathTimer = false;
+                AttackTimer -= Time.deltaTime;
             }
-            gameObject.transform.position = new Vector3(0, 1, 0);
-            SpriteRenderer.color = new Color(1, 0.75f, 0f, 1f);
-            if (Flashed) // Flashlight at on window
+            else
             {
-                AttackTimer = AttackTimeInterval;
-                ResetDeathTimer = true;
-                SpriteRenderer.color = new Color(1, 0.75f, 0f, 0f);
-                RiskFactor.Risk += (DeathTimerInterval - DeathTimer) * RiskMultiplier;
-                Flashed = false;
-            }
-            else // Flashlight NOT at window
-            {
-                if (DeathTimer > 0)
+                if (ResetDeathTimer == true)
                 {
-                    DeathTimer -= Time.deltaTime;
+                    DeathTimer = DeathTimerInterval;
+                    ResetDeathTimer = false;
                 }
-                else // Death
+                gameObject.transform.position = new Vector3(0, 1, 0);
+                SpriteRenderer.color = new Color(1, 0.75f, 0f, 1f);
+                if (Flashed) // Flashlight at on window
                 {
                     AttackTimer = AttackTimeInterval;
                     ResetDeathTimer = true;
                     SpriteRenderer.color = new Color(1, 0.75f, 0f, 0f);
-                    SceneChanger.ChangeOfScene("WindowLadKill");
+                    RiskFactor.Risk += (DeathTimerInterval - DeathTimer) * RiskMultiplier;
+                    Flashed = false;
+                }
+                else // Flashlight NOT at window
+                {
+                    if (DeathTimer > 0)
+                    {
+                        DeathTimer -= Time.deltaTime;
+                    }
+                    else // Death
+                    {
+                        AttackTimer = AttackTimeInterval;
+                        ResetDeathTimer = true;
+                        SpriteRenderer.color = new Color(1, 0.75f, 0f, 0f);
+                        SceneChanger.ChangeOfScene("WindowLadKill");
+                    }
                 }
             }
-        }
+        //}
     }
     private void OnTriggerStay2D(Collider2D collision)
     {

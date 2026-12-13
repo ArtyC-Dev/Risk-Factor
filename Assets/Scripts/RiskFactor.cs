@@ -8,15 +8,13 @@ public class RiskFactor : MonoBehaviour
     // Actual code
 
     [SerializeField] private SceneChanger SceneChanger;
-    [SerializeField] private GameObject SceneChangerGO;
     public float Risk;
     public bool Overtime;
     void Start()
     {
         if (SceneChanger == null)
         {
-            SceneChangerGO = GameObject.Find("SceneChanger");
-            SceneChanger = SceneChangerGO.GetComponent<SceneChanger>();
+            SceneChanger = GameObject.Find("SceneChanger").GetComponent<SceneChanger>();
         }
         Risk = 0;
     }
@@ -33,9 +31,7 @@ public class RiskFactor : MonoBehaviour
             {
                 if (Risk >= 125) // Overtime risk requirement
                 {
-                    // Overtime shall be a custom night setting cuz of yes
-                    // Overtime for 11 Risk (125) or win the nights
-                    // Add le win
+                    SceneChanger.ChangeOfScene("Win");
                 }
             }
         }
@@ -60,11 +56,8 @@ public class RiskFactor : MonoBehaviour
 
         NECESSARY
 
-The risk factor itself
-Death
-Winning
 Animatronics
-Custom night menu
+Custom night functionality
 Art
     Risk display (VERY IMPORTANT)
     Noise meter (VERY IMPORTANT)
@@ -73,8 +66,8 @@ SFX
 
         OPTIONAL
 
-Main menu
 Pause menu
 Music
 Fixed nights (I don't think so buddy)
+Main menu
 */
