@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/DoorLadKill.unity
     guid: c09079640d3853543af5962642660ae3
   - enabled: 1
-    path: Assets/Scenes/NoiseLadKill.unity
+    path: Assets/Scenes/LingerLadKill.unity
     guid: 0e93d80387d295f47b9f895d7c65bb3e
   - enabled: 1
     path: Assets/Scenes/Win.unity
