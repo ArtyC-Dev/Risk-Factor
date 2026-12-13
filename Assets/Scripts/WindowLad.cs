@@ -71,9 +71,8 @@ public class WindowLad: MonoBehaviour
             }
         }
     }
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerStay2D(Collider2D collision)
     {
-        Debug.Log("Debug");
         if (Flashlight.FlashlightOn == true)
         {
             Flashed = true;

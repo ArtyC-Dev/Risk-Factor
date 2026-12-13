@@ -940,7 +940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e40d799b9b2aa2840a8f5cde356a82bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  RiskDecreaseRate: 0
+  RiskDecreaseRate: 1
   Risk: 0
   Overtime: 0
 --- !u!1 &1609680147
@@ -987,7 +987,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b182c11da1df4645a1d200ff3be2c12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NoiseHandler
-  NoiseDecreaseMultiplier: 0.75
+  NoiseDecreaseMultiplier: 2
+  RiskMultiplier: 0.05
   Noise: 0
   Timer: 0
   RiskFactor: {fileID: 1451182112}

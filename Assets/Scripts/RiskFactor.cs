@@ -18,13 +18,19 @@ public class RiskFactor : MonoBehaviour
     {
         if (Risk >= 100) // 100 = 10 displayed risk
         {
-            // Add le win
-        }
-        if (Risk >= 125) // Overtime risk requirement
-        {
-            // Overtime shall be a custom night setting cuz of yes
-            // Overtime for 11 Risk (125) or win the nights
-            // Add le win
+            if (!Overtime)
+            {
+                // Win
+            }
+            else
+            {
+                if (Risk >= 125) // Overtime risk requirement
+                {
+                    // Overtime shall be a custom night setting cuz of yes
+                    // Overtime for 11 Risk (125) or win the nights
+                    // Add le win
+                }
+            }
         }
         if (Risk > 0)
         {

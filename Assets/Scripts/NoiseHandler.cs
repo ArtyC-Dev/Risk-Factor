@@ -4,6 +4,7 @@ public class NoiseHandler : MonoBehaviour
 {
     // Customization
     [SerializeField] private float NoiseDecreaseMultiplier;
+    [SerializeField] private float RiskMultiplier;
 
     // Actual code
 
@@ -29,5 +30,12 @@ public class NoiseHandler : MonoBehaviour
         {
             Noise = 0;
         }
+
+        if (Noise == 100)
+        {
+            // Death
+            Debug.Log("You're ded");
+        }
+        RiskFactor.Risk += Noise * RiskMultiplier * Time.deltaTime;
     }
 }
