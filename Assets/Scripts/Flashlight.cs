@@ -4,8 +4,6 @@ using UnityEngine.Rendering;
 public class Flashlight : MonoBehaviour
 {
     // Customization
-    [SerializeField] private float NoiseFlashlightOn;
-    [SerializeField] private float NoiseFlashlightOff;
     [SerializeField] public float RiskPenalty;
 
     // Actual code
@@ -13,7 +11,6 @@ public class Flashlight : MonoBehaviour
     public bool FlashlightOn;
     private Vector3 MousePosition;
     [SerializeField] private GameObject FlashlightItself;
-    [SerializeField] private NoiseHandler NoiseHandler;
     [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private RiskFactor RiskFactor;
     void Start()
@@ -27,13 +24,11 @@ public class Flashlight : MonoBehaviour
         {
             if (SpriteRenderer.color == new Color(1f, 1f, 0f, 0f))
             {
-                NoiseHandler.Noise += NoiseFlashlightOn;
                 SpriteRenderer.color = new Color(1f, 1f, 0f, 0.4f);
                 FlashlightOn = true;
             }
             else
             {
-                NoiseHandler.Noise += NoiseFlashlightOff;
                 SpriteRenderer.color = new Color(1f, 1f, 0f, 0f);
                 FlashlightOn = false;
             }
