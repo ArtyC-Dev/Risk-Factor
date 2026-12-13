@@ -2,10 +2,14 @@ using UnityEngine;
 
 public class RightDoor : MonoBehaviour
 {
-    public bool RightDoorOpen;
-    [SerializeField] private NoiseHandler NoiseHandler;
+    // Customization
     [SerializeField] private float NoiseDoorOpen;
     [SerializeField] private float NoiseDoorClose;
+
+    // Actual code
+
+    public bool RightDoorOpen;
+    [SerializeField] private NoiseHandler NoiseHandler;
     [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private Sprite ClosedDoor;
     [SerializeField] private Sprite OpenDoor;

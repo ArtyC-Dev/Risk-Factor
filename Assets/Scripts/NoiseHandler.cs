@@ -2,7 +2,11 @@ using UnityEngine;
 
 public class NoiseHandler : MonoBehaviour
 {
+    // Customization
     [SerializeField] private float NoiseDecreaseMultiplier;
+
+    // Actual code
+
     public float Noise;
     [SerializeField] private float Timer;
     void Start()

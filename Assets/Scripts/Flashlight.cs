@@ -3,12 +3,16 @@ using UnityEngine.Rendering;
 
 public class Flashlight : MonoBehaviour
 {
+    // Customization
+    [SerializeField] private float NoiseFlashlightOn;
+    [SerializeField] private float NoiseFlashlightOff;
+
+    // Actual code
+
     public bool FlashlightOn;
     private Vector3 MousePosition;
     [SerializeField] private GameObject FlashlightItself;
     [SerializeField] private NoiseHandler NoiseHandler;
-    [SerializeField] private float NoiseFlashlightOn;
-    [SerializeField] private float NoiseFlashlightOff;
     [SerializeField] private SpriteRenderer SpriteRenderer;
     void Start()
     {
