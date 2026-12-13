@@ -12,6 +12,8 @@ public class DoorLad : MonoBehaviour
 
     // Actual code
 
+    [SerializeField] private SceneChanger SceneChanger;
+    [SerializeField] private GameObject SceneChangerGO;
     [SerializeField] private float DeathTimer;
     private bool ResetDeathTimer;
     private bool ChoseDoor;
@@ -24,6 +26,11 @@ public class DoorLad : MonoBehaviour
     [SerializeField] private SpriteRenderer SpriteRenderer;
     void Start()
     {
+        if (SceneChanger == null)
+        {
+            SceneChangerGO = GameObject.Find("SceneChanger");
+            SceneChanger = SceneChangerGO.GetComponent<SceneChanger>();
+        }
         if (SpriteRenderer == null)
         {
             SpriteRenderer = GetComponent<SpriteRenderer>();
@@ -76,13 +83,12 @@ public class DoorLad : MonoBehaviour
                     }
                     else // Death
                     {
-                        // Add le death
                         AttackTimer = AttackTimeInterval;
                         ResetDeathTimer = true;
                         ChoseDoor = false;
                         DoorAttacked = "None";
                         SpriteRenderer.color = new Color(1, 0.5f, 0.5f, 0f);
-                        Debug.Log("You're dead");
+                        SceneChanger.ChangeOfScene("DoorLadKill");
                     }
                 }
                 else // Knock
@@ -113,7 +119,7 @@ public class DoorLad : MonoBehaviour
                         ChoseDoor = false;
                         DoorAttacked = "None";
                         SpriteRenderer.color = new Color(1, 0.5f, 0.5f, 0f);
-                        Debug.Log("You're dead");
+                        SceneChanger.ChangeOfScene("DoorLadKill");
                     }
                 }
                 else // Knock

@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using Unity.Properties;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class WindowLad: MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class WindowLad: MonoBehaviour
 
     // Actual code
 
+    [SerializeField] private SceneChanger SceneChanger;
+    [SerializeField] private GameObject SceneChangerGO;
     [SerializeField] private float DeathTimer;
     private bool ResetDeathTimer;
     private bool Flashed;
@@ -22,6 +25,11 @@ public class WindowLad: MonoBehaviour
     [SerializeField] private SpriteRenderer SpriteRenderer;
     void Start()
     {
+        if (SceneChanger == null)
+        {
+            SceneChangerGO = GameObject.Find("SceneChanger");
+            SceneChanger = SceneChangerGO.GetComponent<SceneChanger>();
+        }
         if (SpriteRenderer == null)
         {
             SpriteRenderer = GetComponent<SpriteRenderer>();
@@ -62,11 +70,10 @@ public class WindowLad: MonoBehaviour
                 }
                 else // Death
                 {
-                    // Add le death
                     AttackTimer = AttackTimeInterval;
                     ResetDeathTimer = true;
                     SpriteRenderer.color = new Color(1, 0.75f, 0f, 0f);
-                    Debug.Log("You're dead");
+                    SceneChanger.ChangeOfScene("WindowLadKill");
                 }
             }
         }

@@ -6,7 +6,22 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Scenes/Game.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/DoorLadKill.unity
+    guid: c09079640d3853543af5962642660ae3
+  - enabled: 1
+    path: Assets/Scenes/NoiseLadKill.unity
+    guid: 0e93d80387d295f47b9f895d7c65bb3e
+  - enabled: 1
+    path: Assets/Scenes/Win.unity
+    guid: 4b06ad1560195eb40a8134c007d899a3
+  - enabled: 1
+    path: Assets/Scenes/WindowLadKill.unity
+    guid: 6cdba1c506bdb7f49901bf3f09f5dae2
+  - enabled: 1
+    path: Assets/Scenes/CustomNightMenu.unity
+    guid: 7abfe48f01158214b87e18837fa61507
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

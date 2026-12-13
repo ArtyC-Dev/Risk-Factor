@@ -7,10 +7,17 @@ public class RiskFactor : MonoBehaviour
 
     // Actual code
 
+    [SerializeField] private SceneChanger SceneChanger;
+    [SerializeField] private GameObject SceneChangerGO;
     public float Risk;
     public bool Overtime;
     void Start()
     {
+        if (SceneChanger == null)
+        {
+            SceneChangerGO = GameObject.Find("SceneChanger");
+            SceneChanger = SceneChangerGO.GetComponent<SceneChanger>();
+        }
         Risk = 0;
     }
 
@@ -20,7 +27,7 @@ public class RiskFactor : MonoBehaviour
         {
             if (!Overtime)
             {
-                // Win
+                SceneChanger.ChangeOfScene("Win");
             }
             else
             {

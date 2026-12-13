@@ -4,15 +4,20 @@ public class NoiseHandler : MonoBehaviour
 {
     // Customization
     [SerializeField] private float NoiseDecreaseMultiplier;
-    [SerializeField] private float RiskMultiplier;
 
     // Actual code
 
+    [SerializeField] private SceneChanger SceneChanger;
+    [SerializeField] private GameObject SceneChangerGO;
     public float Noise;
     [SerializeField] private float Timer;
-    [SerializeField] private RiskFactor RiskFactor;
     void Start()
     {
+        if (SceneChanger == null)
+        {
+            SceneChangerGO = GameObject.Find("SceneChanger");
+            SceneChanger = SceneChangerGO.GetComponent<SceneChanger>();
+        }
         Noise = 0;
     }
 
@@ -31,11 +36,9 @@ public class NoiseHandler : MonoBehaviour
             Noise = 0;
         }
 
-        if (Noise == 100)
+        if (Noise >= 100)
         {
-            // Death
-            Debug.Log("You're ded");
+            SceneChanger.ChangeOfScene("NoiseLadKill");
         }
-        RiskFactor.Risk += Noise * RiskMultiplier * Time.deltaTime;
     }
 }
